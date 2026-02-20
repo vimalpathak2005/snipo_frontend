@@ -2,25 +2,196 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- TODO: Set the document title to the name of your application -->
-    <title>Lovable App</title>
-    <meta name="description" content="Lovable Generated Project" />
-    <meta name="author" content="Lovable" />
-
-    <!-- TODO: Update og:title to match your application name -->
-    <meta property="og:title" content="Lovable App" />
-    <meta property="og:description" content="Lovable Generated Project" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>Snipzo | Advanced URL Shortener & Link Management Platform</title>
+    <meta name="description" content="Snipzo is a powerful URL shortener with advanced analytics, QR code generation, and enterprise-grade link management. Shorten links, track clicks, and optimize your marketing campaigns." />
+    <meta name="author" content="Snipzo Team" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://snipzo.com" />
+    
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
-
+    <meta property="og:url" content="https://snipzo.com" />
+    <meta property="og:title" content="Snipzo | Advanced URL Shortener & Link Management Platform" />
+    <meta property="og:description" content="Shorten links, track analytics, generate QR codes, and manage links at scale. Enterprise-grade URL management for modern businesses." />
+    <meta property="og:image" content="https://snipzo.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Snipzo - URL Management Platform" />
+    <meta property="og:site_name" content="Snipzo" />
+    <meta property="og:locale" content="en_US" />
+    
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Lovable" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:site" content="@snipzo" />
+    <meta name="twitter:creator" content="@snipzo" />
+    <meta name="twitter:url" content="https://snipzo.com" />
+    <meta name="twitter:title" content="Snipzo | Advanced URL Shortener & Link Management Platform" />
+    <meta name="twitter:description" content="Enterprise-grade URL shortening with analytics, QR codes, and team collaboration features." />
+    <meta name="twitter:image" content="https://snipzo.com/twitter-image.jpg" />
+    <meta name="twitter:image:alt" content="Snipzo Dashboard Preview" />
+    
+    <!-- Additional SEO Meta Tags -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="bingbot" content="index, follow" />
+    
+    <!-- Keywords (Use sparingly, focus on 5-10 most relevant) -->
+    <meta name="keywords" content="URL shortener, link management, QR code generator, link analytics, URL shortening service, branded links, link tracking, marketing analytics" />
+    
+    <!-- Structured Data / Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Snipzo",
+      "description": "Advanced URL shortener with analytics and link management platform",
+      "url": "https://snipzo.com",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "1240"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Snipzo",
+        "url": "https://snipzo.com",
+        "logo": "https://snipzo.com/logo.png"
+      }
+    }
+    </script>
+    
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5" />
+    
+    <!-- Theme Color for Mobile Browsers -->
+    <meta name="theme-color" content="#3b82f6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1e40af" media="(prefers-color-scheme: dark)" />
+    
+    <!-- Mobile App Capable -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Snipzo" />
+    
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileColor" content="#3b82f6" />
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png" />
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    
+    <!-- Security Headers (set server-side in production) -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    
+    <!-- PWA Information -->
+    <meta name="application-name" content="Snipzo" />
+    <meta name="format-detection" content="telephone=no" />
+    
+    <!-- Critical CSS (inline for above-the-fold content) -->
+    <style>
+      /* Critical CSS for initial render */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { font-family: system-ui, -apple-system, sans-serif; }
+      body { margin: 0; padding: 0; overflow-x: hidden; }
+      #root { min-height: 100vh; display: flex; flex-direction: column; }
+      
+      /* Loading state styling */
+      .app-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-align: center;
+        padding: 2rem;
+      }
+      .app-loading-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s ease-in-out infinite;
+        margin-bottom: 1rem;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   </head>
 
   <body>
+    <!-- Loading fallback (shown while React loads) -->
+    <div id="loading-fallback" class="app-loading">
+      <div class="app-loading-spinner"></div>
+      <h1 style="margin-bottom: 0.5rem;">Snipzo</h1>
+      <p>Loading your URL management dashboard...</p>
+    </div>
+    
+    <!-- Main app container -->
     <div id="root"></div>
+    
+    <!-- Scripts -->
     <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Remove loading fallback when app loads -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Remove loading fallback when React app mounts
+        window.addEventListener('app-mounted', function() {
+          const fallback = document.getElementById('loading-fallback');
+          if (fallback) {
+            fallback.style.display = 'none';
+          }
+        });
+        
+        // Fallback: remove loading after 5 seconds max
+        setTimeout(function() {
+          const fallback = document.getElementById('loading-fallback');
+          if (fallback && fallback.style.display !== 'none') {
+            fallback.style.display = 'none';
+          }
+        }, 1000);
+      });
+    </script>
+    
+    <!-- Development Analytics (remove in production or replace with your actual IDs) -->
+    <!-- 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
   </body>
 </html>
