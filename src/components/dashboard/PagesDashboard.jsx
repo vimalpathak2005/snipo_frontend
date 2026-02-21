@@ -35,7 +35,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import QRCode from 'qrcode';
-
+const FRONTEND_URL =  import.meta.env.FRONTEND_URL || 'http://snipzo.drenvsite.com';
 // Custom hook for theme detection
 const useTheme = () => {
   const [isDark, setIsDark] = useState(() => {
@@ -195,7 +195,7 @@ const SlugEditorModal = ({ page, isOpen, onClose, onSlugUpdated, isDark }) => {
               "p-3 rounded-lg border text-sm font-mono break-all",
               isDark ? "bg-gray-800 border-gray-700 text-gray-400" : "bg-gray-50 border-gray-200 text-gray-600"
             )}>
-              {window.location.origin}/m/{page?.slug}
+              {}/m/{page?.slug}
             </div>
           </div>
 
@@ -270,7 +270,7 @@ const SlugEditorModal = ({ page, isOpen, onClose, onSlugUpdated, isDark }) => {
               "p-3 rounded-lg border text-sm font-mono break-all",
               isDark ? "bg-gray-800 border-gray-700 text-gray-400" : "bg-gray-50 border-gray-200 text-gray-600"
             )}>
-              {window.location.origin}/m/{page?.shortId}
+              {FRONTEND_URL}/m/{page?.shortId}
             </div>
             <p className={cn(
               "text-xs",
@@ -321,7 +321,7 @@ const QRCodeModal = ({ page, isOpen, onClose, isDark }) => {
   const [qrSize, setQrSize] = useState(256);
   const [qrDataUrl, setQrDataUrl] = useState('');
   const [showLogo, setShowLogo] = useState(true);
-  const pageUrl = `${window.location.origin}/m/${page?.slug || page?.shortId}`;
+  const pageUrl = `${FRONTEND_URL}/m/${page?.slug || page?.shortId}`;
 
   useEffect(() => {
     if (isOpen && pageUrl) {
@@ -622,7 +622,7 @@ const PagesDashboard = () => {
   };
 
   const getFrontendUrl = (page) => {
-    return `${window.location.origin}/m/${page.slug || page.shortId}`;
+    return `${FRONTEND_URL}/m/${page.slug || page.shortId}`;
   };
 
   const copyPageUrl = async (page) => {
@@ -898,7 +898,7 @@ const PagesDashboard = () => {
                           "text-xs truncate max-w-[150px]",
                           isDark ? "text-gray-500" : "text-gray-500"
                         )} title={frontendUrl}>
-                          {frontendUrl.replace(window.location.origin, '')}
+                          {frontendUrl.replace(FRONTEND_URL, '')}
                         </p>
                       )}
                       
@@ -1105,7 +1105,7 @@ const PagesDashboard = () => {
                             "text-sm truncate max-w-[150px]",
                             isDark ? "text-gray-400" : "text-gray-600"
                           )} title={frontendUrl}>
-                            {frontendUrl.replace(window.location.origin, '')}
+                            {frontendUrl.replace(FRONTEND_URL, '')}
                           </span>
                           <Button
                             size="icon"

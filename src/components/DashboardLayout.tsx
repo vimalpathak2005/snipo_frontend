@@ -223,20 +223,20 @@ export function DashboardLayout() {
       .slice(0, 2);
   }, [userName]);
 
-  // Sidebar width classes - FIXED for proper sizing
+  // Sidebar width classes
   const sidebarWidth = isSidebarCollapsed ? 'w-20' : 'w-64';
 
   return (
     <TooltipProvider delayDuration={100}>
       <div className="flex h-screen overflow-hidden bg-background">
-        {/* Desktop Sidebar - FIXED positioning and scrolling */}
+        {/* Desktop Sidebar */}
         <aside
           className={cn(
             "hidden lg:flex flex-col h-full bg-card border-r border-border transition-all duration-300 ease-in-out",
             sidebarWidth
           )}
         >
-          {/* Logo Section - FIXED */}
+          {/* Logo Section */}
           <div className={cn(
             "flex items-center h-16 px-4 border-b border-border flex-shrink-0",
             isSidebarCollapsed ? "justify-center" : "justify-between"
@@ -273,7 +273,7 @@ export function DashboardLayout() {
             )}
           </div>
 
-          {/* Scrollable Navigation - FIXED */}
+          {/* Scrollable Navigation */}
           <ScrollArea className="flex-1">
             <div className="px-3 py-4">
               {/* User Profile - Simplified */}
@@ -397,7 +397,7 @@ export function DashboardLayout() {
             </div>
           </ScrollArea>
 
-          {/* Bottom Section - FIXED */}
+          {/* Bottom Section */}
           <div className="border-t border-border p-3 flex-shrink-0">
             <div className={cn(
               "space-y-2",
@@ -450,7 +450,7 @@ export function DashboardLayout() {
           </div>
         </aside>
 
-        {/* Mobile Header - Simplified */}
+        {/* Mobile Header - Fixed */}
         <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-card border-b border-border">
           <div className="flex items-center justify-between px-4 h-16">
             <div className="flex items-center gap-3">
@@ -514,11 +514,9 @@ export function DashboardLayout() {
               </DropdownMenu>
             </div>
           </div>
-
-         
         </div>
 
-        {/* Mobile Menu Sheet - Simplified */}
+        {/* Mobile Menu Sheet - FIXED: Now scrollable */}
         <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
           <SheetContent side="left" className="w-72 p-0">
             <SheetHeader className="p-4 border-b">
@@ -530,6 +528,7 @@ export function DashboardLayout() {
               </SheetTitle>
             </SheetHeader>
             
+            {/* FIXED: Scrollable content */}
             <ScrollArea className="h-[calc(100vh-5rem)]">
               <div className="p-4">
                 {/* User Profile */}
@@ -619,12 +618,12 @@ export function DashboardLayout() {
           </SheetContent>
         </Sheet>
 
-        {/* Main Content Area - FIXED */}
+        {/* Main Content Area - FIXED: Added padding-top for mobile header */}
         <main className="flex-1 flex flex-col h-full overflow-hidden">
-          {/* Desktop Header - Simplified */}
+          {/* Desktop Header */}
           <header className="hidden lg:flex h-16 items-center justify-between px-6 border-b border-border bg-card/50">
             <div className="flex items-center flex-1">
-              
+              {/* Empty for now */}
             </div>
 
             <div className="flex items-center gap-3">
@@ -672,9 +671,9 @@ export function DashboardLayout() {
             </div>
           </header>
 
-          {/* Page Content */}
+          {/* Page Content - FIXED: Added padding-top for mobile */}
           <ScrollArea className="flex-1">
-            <div className="p-4 sm:p-6 lg:p-8">
+            <div className="pt-16 lg:pt-0 p-4 sm:p-10 lg:p-8">
               <motion.div
                 key={location.pathname}
                 initial={{ opacity: 0, y: 20 }}

@@ -14,10 +14,6 @@ const navLinks = [
   { path: '/faq', label: 'FAQ' },
 ];
 
-const dropdownLinks = [
-  { path: '/blog', label: 'Blog' },
-  { path: '/developers', label: 'Developers' },
-];
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -166,43 +162,7 @@ export function Navbar() {
               </Link>
             ))}
             
-            {/* Resources Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setOpenDropdown('resources')}
-              onMouseLeave={() => setOpenDropdown(null)}
-            >
-              <button className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-all">
-                More
-                <ChevronDown className={cn(
-                  "w-4 h-4 transition-transform duration-200",
-                  openDropdown === 'resources' ? "rotate-180" : ""
-                )} />
-              </button>
-              
-              <AnimatePresence>
-                {openDropdown === 'resources' && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full left-0 mt-2 w-48 bg-background/95 backdrop-blur-xl rounded-xl border border-border shadow-2xl p-2 z-50"
-                  >
-                    {dropdownLinks.map((link) => (
-                      <Link
-                        key={link.path}
-                        to={link.path}
-                        className="block px-3 py-2.5 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                        onClick={() => setOpenDropdown(null)}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            
           </div>
 
           {/* Desktop Auth Buttons */}
@@ -382,16 +342,7 @@ export function Navbar() {
                   <div className="mt-4 pt-4 border-t border-border/50">
                     <p className="px-4 py-2 text-sm font-semibold text-muted-foreground uppercase tracking-wider">Resources</p>
                     <div className="space-y-1">
-                      {dropdownLinks.map((link) => (
-                        <Link
-                          key={link.path}
-                          to={link.path}
-                          className="block px-6 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-colors"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          {link.label}
-                        </Link>
-                      ))}
+                      
                     </div>
                   </div>
                 </div>

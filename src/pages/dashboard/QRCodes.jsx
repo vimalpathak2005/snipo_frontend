@@ -86,6 +86,7 @@ export default function QRCodes() {
     gradientFrom: '#000000',
     gradientTo: '#3b82f6',
   });
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://95.216.48.247:5000';
 
   const qrContainerRef = useRef(null);
 
@@ -104,7 +105,7 @@ export default function QRCodes() {
           } catch (error) {
             setSelectedUrl({
               shortCode: shortCode,
-              shortUrl: `${window.location.origin}/${shortCode}`,
+              shortUrl: `${API_BASE_URL}/${shortCode}`,
               totalClicks: 0,
               clicks24h: 0
             });
@@ -300,7 +301,7 @@ export default function QRCodes() {
   };
 
   const copyShortUrl = () => {
-    const shortUrl = `${window.location.origin}/${shortCode}`;
+    const shortUrl = `${API_BASE_URL}/${shortCode}`;
     navigator.clipboard.writeText(shortUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -309,7 +310,7 @@ export default function QRCodes() {
 
   const shareQRCode = async () => {
     try {
-      const shortUrl = `${window.location.origin}/${shortCode}`;
+      const shortUrl = `${API_BASE_URL}/${shortCode}`;
       
       if (navigator.share) {
         await navigator.share({
@@ -577,7 +578,7 @@ export default function QRCodes() {
                                       Customize QR
                                     </DropdownMenuItem>
                                     <DropdownMenuItem onClick={() => {
-                                      navigator.clipboard.writeText(`${window.location.origin}/${urlCode}`);
+                                      navigator.clipboard.writeText(`${API_BASE_URL}/${shortCode}`);
                                       toast.success('URL copied!');
                                     }}>
                                       <Copy className="w-3 h-3 mr-2" />
@@ -613,7 +614,7 @@ export default function QRCodes() {
                               onClick={() => navigate(`/dashboard/qr-codes/${urlCode}`)}
                             >
                               <QRCode
-                                value={`${window.location.origin}/${urlCode}`}
+                              value={`${API_BASE_URL}/${urlCode}`}
                                 size={128}
                                 bgColor="#ffffff"
                                 fgColor="#000000"
@@ -648,7 +649,7 @@ export default function QRCodes() {
                                       size="sm"
                                       className="hover:border-primary hover:bg-primary/5"
                                       onClick={() => {
-                                        navigator.clipboard.writeText(`${window.location.origin}/${urlCode}`);
+                                        navigator.clipboard.writeText(`${API_BASE_URL}/${urlCode}`);
                                         toast.success('URL copied!');
                                       }}
                                     >
@@ -716,7 +717,7 @@ export default function QRCodes() {
     );
   }
 
-  const qrValue = `${window.location.origin}/${shortCode}`;
+  const qrValue = `${API_BASE_URL}/${shortCode}`;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 p-6">

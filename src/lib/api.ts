@@ -103,6 +103,11 @@ export const apiRequest = async (method: string, endpoint: string, data?: any) =
     url = `${API_BASE_URL}/api${endpoint}`;
   }
 
+  // Log the URL for debugging
+  console.log(`🌐 API Request: ${method} ${url}`);
+
+  // ... rest of the function
+
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     'Accept': 'application/json',

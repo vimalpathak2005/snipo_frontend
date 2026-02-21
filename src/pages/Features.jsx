@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { 
   BarChart3, Link2, QrCode, Shield, Zap, Globe, 
   Users, CheckCircle, Sparkles, Rocket, ArrowRight,
-  Crown, Star
+  Crown, Star, Clock, Target
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/layout/Navbar';
@@ -12,345 +12,331 @@ import Footer from '@/components/layout/Footer';
 const features = [
   {
     icon: Link2,
-    title: 'Smart URL Shortening',
-    description: 'Create branded, memorable short links with advanced customization options.',
-    highlights: ['Custom slugs', 'Branded domains', 'Link expiration', 'Password protection'],
+    title: 'Smart Shortening',
+    description: 'Create branded, memorable short links with advanced customization.',
+    highlights: ['Custom slugs', 'Branded domains', 'Link expiration'],
     gradient: 'from-blue-500 to-cyan-500',
-    stats: ['50M+ links shortened', '99.99% uptime', 'Global CDN'],
   },
   {
     icon: BarChart3,
     title: 'Advanced Analytics',
-    description: 'Track clicks, locations, devices, and referrers with real-time insights.',
-    highlights: ['Real-time tracking', 'Geographic data', 'Device analytics', 'Conversion tracking'],
+    description: 'Track clicks, locations, and devices with real-time insights.',
+    highlights: ['Real-time tracking', 'Geographic data', 'Device analytics'],
     gradient: 'from-purple-500 to-pink-500',
-    stats: ['Real-time updates', '30+ metrics', 'Export to CSV'],
   },
   {
     icon: QrCode,
     title: 'Dynamic QR Codes',
-    description: 'Generate customizable QR codes that can be updated without changing the code.',
-    highlights: ['Dynamic content', 'Custom designs', 'Analytics tracking', 'Bulk generation'],
+    description: 'Generate customizable QR codes that update without changing the code.',
+    highlights: ['Dynamic content', 'Custom designs', 'Scan tracking'],
     gradient: 'from-green-500 to-emerald-500',
-    stats: ['Unlimited QR codes', 'Custom branding', 'Scan analytics'],
   },
   {
     icon: Shield,
     title: 'Enterprise Security',
-    description: 'Bank-level security with SSL encryption, DDoS protection, and threat monitoring.',
-    highlights: ['SSL encryption', 'DDoS protection', 'Audit logs', 'SAML SSO'],
+    description: 'Bank-level security with encryption and threat monitoring.',
+    highlights: ['SSL encryption', 'DDoS protection', 'Audit logs'],
     gradient: 'from-orange-500 to-red-500',
-    stats: ['SOC 2 compliant', 'GDPR ready', 'Zero data retention'],
   },
   {
     icon: Users,
     title: 'Team Collaboration',
-    description: 'Work together with role-based access control and team management features.',
-    highlights: ['Team workspaces', 'Role management', 'Shared links', 'Activity logs'],
+    description: 'Work together with role-based access and team management.',
+    highlights: ['Team workspaces', 'Role management', 'Activity logs'],
     gradient: 'from-indigo-500 to-blue-500',
-    stats: ['Unlimited team members', '5 role types', 'Activity dashboard'],
   },
   {
     icon: Zap,
-    title: 'API & Integrations',
-    description: 'Powerful API and pre-built integrations with your favorite tools.',
-    highlights: ['REST API', 'Webhooks', 'Zapier integration', 'Slack integration'],
+    title: 'API Access',
+    description: 'Powerful REST API and webhooks for custom integrations.',
+    highlights: ['REST API', 'Webhooks', 'Documentation'],
     gradient: 'from-yellow-500 to-amber-500',
-    stats: ['99.9% API uptime', '100+ integrations', 'Detailed docs'],
   },
 ];
 
-const comparisonFeatures = [
+const plans = [
   {
-    feature: 'Custom Domains',
-    basic: true,
-    pro: true,
-    enterprise: true,
+    name: 'Basic',
+    price: 'Free',
+    features: ['Custom domains', 'Basic analytics', '1 team member', 'Email support'],
+    cta: 'Start Free',
+    popular: false,
   },
   {
-    feature: 'Advanced Analytics',
-    basic: 'Limited',
-    pro: true,
-    enterprise: true,
+    name: 'Pro',
+    price: '$29',
+    period: '/month',
+    features: ['Custom domains', 'Advanced analytics', '5 team members', 'API access', 'Priority support'],
+    cta: 'Start Trial',
+    popular: true,
   },
   {
-    feature: 'Team Members',
-    basic: '1',
-    pro: '5',
-    enterprise: 'Unlimited',
-  },
-  {
-    feature: 'API Access',
-    basic: false,
-    pro: true,
-    enterprise: true,
-  },
-  {
-    feature: 'Priority Support',
-    basic: false,
-    pro: true,
-    enterprise: '24/7',
-  },
-  {
-    feature: 'SLA Guarantee',
-    basic: false,
-    pro: '99.9%',
-    enterprise: '99.99%',
+    name: 'Enterprise',
+    price: 'Custom',
+    features: ['Everything in Pro', 'Unlimited members', 'SLA guarantee', '24/7 support', 'SAML SSO'],
+    cta: 'Contact Sales',
+    popular: false,
   },
 ];
 
 const stats = [
-  { icon: Zap, label: 'Lightning Fast', value: '99.9%', desc: 'Uptime' },
-  { icon: Shield, label: 'Secure', value: '256-bit', desc: 'Encryption' },
-  { icon: Globe, label: 'Global', value: '200+', desc: 'Countries' },
-  { icon: Star, label: 'Optimized', value: 'All', desc: 'Devices' },
+  { icon: Zap, value: '99.9%', label: 'Uptime' },
+  { icon: Globe, value: '200+', label: 'Countries' },
+  { icon: Users, value: '50K+', label: 'Customers' },
+  { icon: Star, value: '4.9/5', label: 'Rating' },
 ];
 
 export default function Features() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/5">
+    <div className="min-h-screen bg-background">
       <Navbar />
       
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute -top-40 -right-40 w-[400px] h-[400px] bg-gradient-to-r from-primary/20 via-purple-500/10 to-transparent rounded-full blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 w-[400px] h-[400px] bg-gradient-to-r from-accent/20 via-pink-500/10 to-transparent rounded-full blur-3xl" />
-          <div className="absolute inset-0 bg-grid-white/5 [mask-image:linear-gradient(0deg,white,transparent)]" />
-        </div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 backdrop-blur-sm mb-8">
-              <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Explore Advanced Features
-              </span>
-            </div>
+      {/* Hero Section */}
+      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-24">
+        <div className="container mx-auto px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6"
+            >
+              <Sparkles className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium text-primary">Powerful Features</span>
+            </motion.div>
             
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
               Everything you need to{' '}
               <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                supercharge your links
+                grow your business
               </span>
             </h1>
             
-            <p className="text-xl text-muted-foreground leading-relaxed mb-10 max-w-3xl mx-auto">
-              Advanced tools and features designed for marketers, developers, and businesses of all sizes.
+            <p className="text-base sm:text-lg text-muted-foreground mb-8 sm:mb-10">
+              Advanced tools designed for marketers, developers, and businesses of all sizes.
             </p>
-          </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
+              <Button 
+                size="lg"
+                className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 bg-gradient-to-r from-primary to-accent text-base sm:text-lg font-semibold"
+                asChild
+              >
+                <Link to="/auth?signup=true">
+                  <Rocket className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                  Start Free Trial
+                </Link>
+              </Button>
+              
+              <Button 
+                size="lg"
+                variant="outline"
+                className="w-full sm:w-auto h-12 sm:h-14 px-6 sm:px-8 text-base sm:text-lg font-semibold"
+                asChild
+              >
+                <Link to="/pricing">
+                  View Pricing
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </motion.div>
 
           {/* Quick Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-12">
-            {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className="text-center p-6 rounded-2xl bg-gradient-to-br from-card/80 to-card/40 border border-border/50 backdrop-blur-sm"
-              >
-                <stat.icon className="w-8 h-8 text-primary mx-auto mb-3" />
-                <div className="text-2xl font-bold mb-1">{stat.value}</div>
-                <div className="text-sm font-semibold text-muted-foreground">{stat.label}</div>
-                <div className="text-xs text-muted-foreground/70">{stat.desc}</div>
-              </div>
-            ))}
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mt-12 sm:mt-16"
+          >
+            {stats.map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 + index * 0.1 }}
+                  className="p-4 rounded-xl bg-card border border-border/50 text-center"
+                >
+                  <Icon className="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-2 text-primary" />
+                  <p className="text-lg sm:text-xl font-bold">{stat.value}</p>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{stat.label}</p>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </div>
       </section>
 
       {/* Features Grid */}
-      <section id="features" className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {features.map((feature, index) => (
-              <div
-                key={feature.title}
-                className="group relative p-8 rounded-3xl bg-gradient-to-br from-card/80 to-card/40 border border-border/50 backdrop-blur-sm hover:border-primary/30 transition-all duration-300 hover:shadow-2xl"
+      <section className="py-16 sm:py-20 bg-muted/30">
+        <div className="container mx-auto px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
+          >
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              Powerful features, simple interface
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Everything you need to manage, track, and optimize your links
+            </p>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
+            {features.map((feature, index) => {
+              const Icon = feature.icon;
+              return (
+                <motion.div
+                  key={feature.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="p-6 rounded-xl bg-card border border-border/50 hover:border-primary/30 transition-all hover:shadow-lg"
+                >
+                  <div className={`inline-flex p-2 rounded-lg bg-gradient-to-br ${feature.gradient} mb-4`}>
+                    <Icon className="w-5 h-5 text-white" />
+                  </div>
+                  
+                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-sm text-muted-foreground mb-4">{feature.description}</p>
+                  
+                  <ul className="space-y-2">
+                    {feature.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-center gap-2 text-xs sm:text-sm">
+                        <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                        <span className="text-muted-foreground">{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Plans */}
+      <section className="py-16 sm:py-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center max-w-2xl mx-auto mb-12 sm:mb-16"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              <Crown className="w-4 h-4" />
+              Simple Pricing
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
+              Choose the right plan for you
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              No hidden fees. Cancel anytime.
+            </p>
+          </motion.div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-5xl mx-auto">
+            {plans.map((plan, index) => (
+              <motion.div
+                key={plan.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+                className={`relative p-6 rounded-xl bg-card border ${
+                  plan.popular ? 'border-primary shadow-lg shadow-primary/10' : 'border-border/50'
+                }`}
               >
-                {/* Icon */}
-                <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.gradient} shadow-lg mb-6`}>
-                  <feature.icon className="w-6 h-6 text-white" />
+                {plan.popular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary text-white text-xs font-semibold rounded-full">
+                    Most Popular
+                  </div>
+                )}
+                
+                <h3 className="text-lg font-semibold mb-2">{plan.name}</h3>
+                <div className="mb-4">
+                  <span className="text-2xl font-bold">{plan.price}</span>
+                  {plan.period && (
+                    <span className="text-sm text-muted-foreground">{plan.period}</span>
+                  )}
                 </div>
                 
-                <h3 className="text-xl font-bold mb-3 bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
-                  {feature.title}
-                </h3>
-                
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {feature.description}
-                </p>
-                
-                {/* Highlights */}
-                <ul className="space-y-2.5 mb-8">
-                  {feature.highlights.map((highlight) => (
-                    <li key={highlight} className="flex items-center gap-3 text-sm">
-                      <div className="flex-shrink-0 w-2 h-2 rounded-full bg-primary" />
-                      <span className="text-muted-foreground">{highlight}</span>
+                <ul className="space-y-2 mb-6">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-sm">
+                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                      <span className="text-muted-foreground">{feature}</span>
                     </li>
                   ))}
                 </ul>
                 
-                {/* Stats */}
-                <div className="pt-6 border-t border-border/50">
-                  <div className="flex flex-wrap gap-2">
-                    {feature.stats.map((stat, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-muted text-xs text-muted-foreground"
-                      >
-                        <CheckCircle className="w-3 h-3" />
-                        {stat}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+                <Button 
+                  className={`w-full ${
+                    plan.popular 
+                      ? 'bg-gradient-to-r from-primary to-accent' 
+                      : 'bg-muted hover:bg-muted/80'
+                  }`}
+                  variant={plan.popular ? 'default' : 'secondary'}
+                  asChild
+                >
+                  <Link to={plan.name === 'Enterprise' ? '/contact' : '/auth?signup=true'}>
+                    {plan.cta}
+                  </Link>
+                </Button>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Comparison Table */}
-      <section className="py-20 bg-gradient-to-b from-transparent to-muted/10">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-              <Crown className="w-4 h-4" />
-              Choose Your Plan
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              Compare{' '}
-              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                Features
-              </span>
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Select the perfect plan for your needs
-            </p>
-          </div>
-
-          <div className="overflow-x-auto rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-border/50">
-                  <th className="text-left p-6 font-semibold">Feature</th>
-                  <th className="text-center p-6">
-                    <div className="inline-flex flex-col items-center">
-                      <span className="font-semibold">Basic</span>
-                      <span className="text-sm text-muted-foreground">Free</span>
-                    </div>
-                  </th>
-                  <th className="text-center p-6">
-                    <div className="inline-flex flex-col items-center">
-                      <span className="font-semibold">Pro</span>
-                      <span className="text-sm text-muted-foreground">$29/mo</span>
-                    </div>
-                  </th>
-                  <th className="text-center p-6">
-                    <div className="inline-flex flex-col items-center">
-                      <span className="font-semibold">Enterprise</span>
-                      <span className="text-sm text-muted-foreground">Custom</span>
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparisonFeatures.map((row, index) => (
-                  <tr
-                    key={row.feature}
-                    className="border-b border-border/30 hover:bg-muted/30 transition-colors"
-                  >
-                    <td className="p-6 font-medium">{row.feature}</td>
-                    <td className="text-center p-6">
-                      {typeof row.basic === 'boolean' ? (
-                        row.basic ? (
-                          <CheckCircle className="w-5 h-5 text-green-500 mx-auto" />
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )
-                      ) : (
-                        <span className="font-medium">{row.basic}</span>
-                      )}
-                    </td>
-                    <td className="text-center p-6">
-                      {typeof row.pro === 'boolean' ? (
-                        row.pro ? (
-                          <CheckCircle className="w-5 h-5 text-green-500 mx-auto" />
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )
-                      ) : (
-                        <span className="font-medium">{row.pro}</span>
-                      )}
-                    </td>
-                    <td className="text-center p-6">
-                      {typeof row.enterprise === 'boolean' ? (
-                        row.enterprise ? (
-                          <CheckCircle className="w-5 h-5 text-green-500 mx-auto" />
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )
-                      ) : (
-                        <span className="font-medium">{row.enterprise}</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl overflow-hidden">
-            {/* Background Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-accent" />
-            
-            {/* Content */}
-            <div className="relative z-10 text-center p-12 lg:p-20">
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
-                Ready to experience{' '}
-                <span className="relative">
-                  <span className="relative z-10">advanced link management?</span>
-                  <div className="absolute -bottom-1 left-0 w-full h-2 bg-white/30 rounded-full" />
-                </span>
+      {/* CTA Section */}
+      <section className="py-16 sm:py-20 bg-muted/30">
+        <div className="container mx-auto px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-primary to-accent p-8 sm:p-12"
+          >
+            <div className="relative z-10 text-center max-w-2xl mx-auto">
+              <Target className="w-8 h-8 sm:w-10 sm:h-10 text-white mx-auto mb-4" />
+              
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-3">
+                Ready to transform your link strategy?
               </h2>
               
-              <p className="text-lg text-white/90 max-w-2xl mx-auto mb-10">
-                Join thousands of businesses using our platform to power their links and drive results.
+              <p className="text-sm sm:text-base text-white/90 mb-6">
+                Join thousands of businesses already using our platform
               </p>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <Button 
-                  size="xl" 
-                  className="bg-white text-primary hover:bg-white/90 px-8 py-6 text-lg font-semibold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300"
-                >
-                  <Link to="/auth?signup=true" className="flex items-center">
-                    <Rocket className="w-6 h-6 mr-2" />
-                    Start Free Trial
-                    <ArrowRight className="w-5 h-5 ml-3" />
-                  </Link>
-                </Button>
-                
-                <Button 
-                  size="xl" 
-                  variant="outline" 
-                  className="bg-transparent border-white text-white hover:bg-white/10 px-8 py-6 text-lg font-semibold rounded-xl"
-                >
-                  <Link to="/pricing" className="flex items-center">
-                    Compare Plans
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Link>
-                </Button>
-              </div>
+              <Button 
+                size="lg"
+                className="bg-white text-primary hover:bg-white/90 px-6 sm:px-8 py-4 sm:py-6 text-sm sm:text-base font-semibold rounded-xl w-full sm:w-auto"
+                asChild
+              >
+                <Link to="/auth?signup=true">
+                  Start Your Free Trial
+                  <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
+                </Link>
+              </Button>
               
-              <p className="text-sm text-white/70 mt-8">
-                No credit card required • 14-day free trial • Cancel anytime
+              <p className="text-xs sm:text-sm text-white/70 mt-4">
+                No credit card required • 14-day free trial
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 

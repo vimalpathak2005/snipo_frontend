@@ -162,84 +162,6 @@ const PageViewer = () => {
     pageId: page._id || page.id
   });
 
-  // Page Info Bar
-  const PageInfoBar = () => (
-    <div className="bg-white border-b border-gray-200 py-2 px-4 sm:px-6 lg:px-8 sticky top-0 z-50 backdrop-blur-md bg-white/80">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-4 text-sm">
-          <button
-            onClick={() => navigate('/')}
-            className="flex items-center gap-1 text-gray-500 hover:text-gray-900 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Back</span>
-          </button>
-          
-          <div className="flex items-center gap-2">
-            {templateCategory === 'portfolio' && (
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-purple-100 flex items-center justify-center">
-                  <Briefcase className="w-3.5 h-3.5 text-purple-600" />
-                </div>
-                <span className="font-medium text-gray-900">Portfolio</span>
-              </div>
-            )}
-            {templateCategory === 'business' && (
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-blue-100 flex items-center justify-center">
-                  <CreditCard className="w-3.5 h-3.5 text-blue-600" />
-                </div>
-                <span className="font-medium text-gray-900">Business Card</span>
-              </div>
-            )}
-            {templateCategory === 'blog' && (
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-green-100 flex items-center justify-center">
-                  <BookOpen className="w-3.5 h-3.5 text-green-600" />
-                </div>
-                <span className="font-medium text-gray-900">Blog</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4">
-          {page.views > 0 && (
-            <div className="flex items-center gap-1 text-gray-500">
-              <Eye className="w-4 h-4" />
-              <span className="text-xs">{page.views} views</span>
-            </div>
-          )}
-          {page.publishedAt && (
-            <div className="flex items-center gap-1 text-gray-500">
-              <Calendar className="w-4 h-4" />
-              <span className="text-xs">{new Date(page.publishedAt).toLocaleDateString()}</span>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Debug Panel */}
-      {showDebug && (
-        <div className="max-w-7xl mx-auto mt-2 p-4 bg-gray-900 text-gray-100 rounded-lg overflow-auto">
-          <h3 className="text-sm font-semibold mb-2 text-yellow-400">🔍 Debug Information</h3>
-          <div className="space-y-2 text-xs">
-            <div><span className="text-gray-400">Page ID:</span> {page._id || page.id}</div>
-            <div><span className="text-gray-400">Template:</span> {templateCategory} ({page.template?.name})</div>
-            <div><span className="text-gray-400">Content Keys:</span> {Object.keys(templateContent).join(', ')}</div>
-            <div className="mt-2">
-              <details>
-                <summary className="cursor-pointer text-yellow-400">View Raw Content</summary>
-                <pre className="mt-2 p-2 bg-gray-800 rounded overflow-auto max-h-96">
-                  {JSON.stringify(templateContent, null, 2)}
-                </pre>
-              </details>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
 
   // Render the appropriate template
   const renderTemplate = () => {
@@ -274,7 +196,7 @@ const PageViewer = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      <PageInfoBar />
+      
       {renderTemplate()}
     </div>
   );

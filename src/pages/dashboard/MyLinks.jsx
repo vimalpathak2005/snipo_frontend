@@ -139,7 +139,8 @@ export default function MyLinks() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const limit = 12;
 
-  const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+
+  const BACKEND_URL =  import.meta.env.VITE_API_URL || 'http://95.216.48.247:5000';
 
   // Debounce search with smooth transition
   useEffect(() => {

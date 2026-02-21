@@ -40,7 +40,7 @@ import CreateLink from "./pages/dashboard/CreateLink";
 import MyLinks from "./pages/dashboard/MyLinks";
 import Analytics from "./pages/dashboard/Analytics";
 import QRCodes from "./pages/dashboard/QRCodes";
-import Documentation from "./pages/dashboard/documentation";
+import Documentation from "./pages/dashboard/Documentation";
 
 // ========== NEW PAGES SYSTEM ==========
 // Public page viewer
